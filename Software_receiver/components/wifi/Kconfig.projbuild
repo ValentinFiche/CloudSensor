@@ -1,0 +1,9 @@
+menu "WIFI"
+
+    config SSID
+        string "SSID"
+        default "SSID"
+    config PASSWORD
+        string "PASSWORD"
+        default "PASSWORD"
+endmenu
