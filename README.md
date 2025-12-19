@@ -1,125 +1,36 @@
-
-# ESP32 LoRa Sender/Receiver Firmware
+# Firmware ESP32 LoRa Émetteur/Récepteur
 
 <img src="https://upload.wikimedia.org/wikipedia/commons/7/7b/ESP32_Espressif_ESP-WROOM-32_Shielded.jpg" width="100" alt="ESP32 Logo">
 
-This project is designed for **ESP32** boards using **LoRa** to send sensor data to **Sensor Community** and visualize it with **Metabase**. The firmware includes a **Sender** and **Receiver**, where the Sender sends data via **LoRa** and the Receiver listens for incoming data. The received data is forwarded to **Sensor Community** for storage and visualization.
+Ce projet est conçu pour les cartes **ESP32** utilisant **LoRa** pour envoyer des données de capteurs à **Sensor Community** et les visualiser avec **Metabase**. Le firmware comprend un **Émetteur** et un **Récepteur**, où l’Émetteur envoie des données via **LoRa** et le Récepteur reçoit ces données pour les transmettre à **Sensor Community** pour stockage et visualisation.
 
-## Features
+## Fonctionnalités
 
-- **Sender Firmware**: Reads sensor data and sends it via LoRa.
-- **Receiver Firmware**: Receives LoRa data and forwards it to **Sensor Community**.
-- **LoRa Communication**: Utilizes LoRa to transmit data over long distances with low power consumption.
-- **Sensor Community Integration**: Sends data to the **Sensor Community** platform for cloud storage and analytics.
-- **Metabase Integration**: Visualizes the data collected from Sensor Community in **Metabase** dashboards.
+- **Firmware Émetteur** : Lit les données des capteurs et les envoie via LoRa.
+- **Firmware Récepteur** : Reçoit les données LoRa et les transmet à **Sensor Community**.
+- **Communication LoRa** : Transmission de données sur de longues distances avec faible consommation d’énergie.
+- **Intégration Sensor Community** : Envoi des données sur la plateforme pour stockage et analyse.
+- **Intégration Metabase** : Visualisation des données collectées dans des tableaux de bord Metabase.
 
 ---
 
-## Prerequisites
+## Prérequis
 
-Before you can build and run this project, you'll need to install the following tools and set up your development environment.
+Avant de compiler et exécuter le projet, installez les outils suivants et configurez votre environnement de développement.
 
-### 1. **Install ESP-IDF** (Espressif IoT Development Framework)
+### 1. **Installer ESP-IDF** (Espressif IoT Development Framework)
 
-The **ESP-IDF** framework is required for developing on the ESP32. Follow the official installation guide for your platform:
+Le framework **ESP-IDF** est requis pour développer sur ESP32. Suivez le guide officiel selon votre système :
 
-- **Linux/Mac**: [Get Started with ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)
-- **Windows**: [Get Started with ESP-IDF on Windows](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started-windows/)
+- **Linux/Mac** : [Guide ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started/)  
+- **Windows** : [Guide ESP-IDF Windows](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/get-started-windows/)
 
-Make sure to set the `IDF_PATH` environment variable correctly.
+Vérifiez que la variable d’environnement `IDF_PATH` est correctement configurée.
 
-### 2. **Install Make and Build Tools**
+### 2. **Installer Make et les outils de compilation**
 
-The project uses `make` to build the firmware. Depending on your operating system, install `make` and other required tools.
+Le projet utilise `make` pour compiler le firmware.
 
-#### **Linux/Mac**:
+#### **Linux/Mac** :
 ```bash
 sudo apt-get install make
-```
-
-#### **Windows**:
-- Install **MSYS2** or **MinGW** to get `make`.
-- Follow the steps [here](https://www.msys2.org/) to install MSYS2.
-- Ensure `make` is available in the terminal by running `make --version`.
-
-### 3. **Install Doxygen**
-
-The project uses **Doxygen** to automatically generate documentation for the code. Follow the instructions below to install **Doxygen** on your platform.
-
-#### **Linux/Mac**:
-```bash
-sudo apt-get install doxygen
-```
-
-#### **Windows**:
-- Download the **Doxygen installer** for Windows from the official website: [Doxygen Downloads](https://www.doxygen.nl/download.html).
-- Run the installer and follow the on-screen instructions to complete the installation.
-
-#### **Verify Doxygen Installation**:
-After installing **Doxygen**, verify the installation by running the following command in your terminal:
-```bash
-doxygen --version
-```
-This should display the installed version of **Doxygen**.
-
-
-## How to Use
-
-Clone the repository and navigate to the project directory:
-
-```bash
-git clone https://github.com/clement-mendes/T-IOT-902
-```
-
-### 1. **Set Target and Build Firmware**
-
-You can choose to build the **Sender** or **Receiver** firmware using the provided `Makefile`.
-
-- **Build Sender Firmware** (to send data via LoRa):
-  ```bash
-  cd Software_sender
-  make deploy
-  ```
-
-- **Build Receiver Firmware** (to receive data and forward it to Sensor Community):
-  ```bash
-  cd Software_receiver
-  make deploy
-  ```
-
-This will compile the firmware, set the target to `esp32`, and flash the device.
-
-### 2. **Clean the Project**
-
-To clean the project and remove previously compiled files, use the following command:
-
-```bash
-make clean
-```
-
-### 3. **Configure the project**
-
-Before build and flash you can configure some variable (Wifi SSID, wifi password, ect), using:
-
-```bash
-make config
-```
-## Troubleshooting
-
-If you face any issues during the build or flashing process:
-
-1. Ensure your ESP32 device is properly connected via USB and selected in the correct COM port.
-2. Verify the correct **Sensor Community** device keys are added in the **Receiver** firmware.
-3. Make sure that **LoRa** is correctly wired and initialized in the firmware.
-4. Double-check the configuration for **Sensor Community** API and your Metabase connection.
-
-
-## Links
-
-- **ESP-IDF Documentation**: [ESP-IDF Docs](https://docs.espressif.com/projects/esp-idf/en/latest/)
-- **Sensor Community**: [Sensor Community Platform](https://sensor.community/)
-- **Metabase**: [Metabase](https://www.metabase.com/)
-
----
-
-Happy coding with **ESP32**, **LoRa**, **Sensor Community**, and **Metabase**! 🌍📡📊
